@@ -31,3 +31,26 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local configuration and secrets ###
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.log
+
+### Operating systems ###
+.DS_Store
+Thumbs.db
+
+### Local AI assistants and agents ###
+.agents/
+.ai/
+.claude/
+.cursor/
+.opencode/
+AGENTS.md
+CLAUDE.md
+opencode.json
+THIRD_PARTY_NOTICES.md
+docs/prompts/
