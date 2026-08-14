@@ -63,12 +63,13 @@ com.wakanda.desafiosimples/
   funcionario/
     domain/
     application/
-    adapter/in/web/
-    adapter/out/memory/
+    api/
+    infra/
+      memory/
 ```
 
-Na segunda fase sera acrescentado `adapter/out/persistence/`, sem substituir nem
-ocultar a implementacao em memoria.
+Na segunda fase sera acrescentado `infra/jpa/`, sem substituir nem ocultar a
+implementacao em memoria.
 
 ## Etapas de estudo
 
