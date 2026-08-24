@@ -10,7 +10,17 @@ codigo. A implementacao sera incremental para permitir estudo e revisao em cada 
 
 ## Status
 
-Fundacao do projeto em preparacao. O CRUD ainda nao foi implementado.
+- [x] **Checkpoint 1 — Dominio `Funcionario`**: entidade imutavel com guard
+  clauses (`NullPointerException` para null, `IllegalArgumentException` para
+  vazio/branco/salario invalido), `withId` para atribuicao de id apos salvamento.
+  15 testes em `FuncionarioTest`.
+- [x] **Checkpoint 2 — Fronteira do repositorio + `infra/memory`**: interface
+  `FuncionarioRepository` em `application` (save, findById, findAll, deleteById);
+  `FuncionarioMapRepository` em `infra/memory` com `ConcurrentHashMap` e
+  `AtomicLong` para geracao de id segura em concorrencia.
+- [ ] **Proximo passo**: testes do `FuncionarioMapRepository` (6 testes listados
+  no exercicio do checkpoint 2).
+- [ ] **Checkpoint 3**: casos de uso do CRUD na camada `application`.
 
 ## Stack
 
