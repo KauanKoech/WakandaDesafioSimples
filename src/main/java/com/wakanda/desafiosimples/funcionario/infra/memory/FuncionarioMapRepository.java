@@ -19,10 +19,17 @@ public class FuncionarioMapRepository implements FuncionarioRepository {
 
     @Override
     public Funcionario save(Funcionario funcionario) {
-        Long novoId = geradorId.getAndIncrement();
-        Funcionario comId = funcionario.withId(novoId);
-        banco.put(novoId, comId);
-        return comId;
+        if(funcionario.getId() == null) {
+            Long novoId = geradorId.getAndIncrement();
+            Funcionario comId = funcionario.withId(novoId);
+            banco.put(novoId, comId);
+            return comId;
+        }
+        if(!banco.containsKey(funcionario.getId())){
+            throw new IllegalArgumentException("Funcionário não encontrado para atualização");
+        }
+        banco.put(funcionario.getId(), funcionario);
+        return funcionario;
     }
 
     @Override

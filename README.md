@@ -7,6 +7,8 @@ API de estudo para cadastrar, consultar, atualizar e excluir funcionarios.
 O projeto parte de um desafio tecnico que avalia Java, modelagem de uma persistencia
 baseada em `Map`, contratos OpenAPI, validacao, tratamento de erros e qualidade de
 codigo. A implementacao sera incremental para permitir estudo e revisao em cada etapa.
+O foco e aprender o basico solicitado, sem requisitos de producao, seguranca avancada
+ou acesso simultaneo.
 
 ## Status
 
@@ -18,8 +20,7 @@ codigo. A implementacao sera incremental para permitir estudo e revisao em cada 
   `FuncionarioRepository` em `application` (save, findById, findAll, deleteById);
   `FuncionarioMapRepository` em `infra/memory` com `ConcurrentHashMap` e
   `AtomicLong` para geracao de id segura em concorrencia.
-- [ ] **Proximo passo**: testes do `FuncionarioMapRepository` (6 testes listados
-  no exercicio do checkpoint 2).
+  7 testes em `FuncionarioMapRepositoryTest`.
 - [ ] **Checkpoint 3**: casos de uso do CRUD na camada `application`.
 
 ## Stack
@@ -29,12 +30,12 @@ codigo. A implementacao sera incremental para permitir estudo e revisao em cada 
 | Linguagem | Java 21 |
 | Framework | Spring Boot 4.1.x |
 | API | Spring MVC, Bean Validation e Springdoc OpenAPI 3.1.x |
-| Persistencia inicial | `Map` em memoria |
+| Persistencia | `Map` em memoria |
 | Build | Maven Wrapper 3.9.16 |
 | Testes | JUnit, Mockito e Spring MVC Test |
 
-PostgreSQL, JPA, Flyway, Docker e Testcontainers serao adicionados somente na segunda
-fase, como extensao da persistencia obrigatoria em memoria.
+A persistencia sera somente em `Map`. PostgreSQL, JPA, Flyway, Docker e
+Testcontainers estao fora do escopo; nao ha segunda fase planejada.
 
 ## Pre-requisitos
 
@@ -65,8 +66,8 @@ Quando a API estiver implementada, o Springdoc publicara:
 ## Arquitetura planejada
 
 O codigo sera organizado pela capacidade de funcionario. O dominio nao dependera de
-Spring, HTTP ou persistencia. Uma fronteira de repositorio permitira manter a entrega
-obrigatoria em `Map` e acrescentar PostgreSQL/JPA posteriormente.
+Spring, HTTP ou persistencia. A interface de repositorio existente separa as operacoes
+de armazenamento dos detalhes do `Map`.
 
 ```text
 com.wakanda.desafiosimples/
@@ -78,8 +79,8 @@ com.wakanda.desafiosimples/
       memory/
 ```
 
-Na segunda fase sera acrescentado `infra/jpa/`, sem substituir nem ocultar a
-implementacao em memoria.
+O repositorio atual usa `ConcurrentHashMap` e `AtomicLong`, mas concorrencia nao e
+requisito do estudo. Nao serao exigidos mecanismos ou testes adicionais para isso.
 
 ## Etapas de estudo
 
@@ -90,6 +91,5 @@ implementacao em memoria.
 5. Padronizar erros com `ProblemDetail`.
 6. Publicar e verificar o contrato OpenAPI.
 7. Revisar testes, arquitetura e qualidade.
-8. Adicionar PostgreSQL/JPA/Flyway como segunda implementacao.
 
 As decisoes estruturais ficam em [`docs/decisions`](docs/decisions/).
