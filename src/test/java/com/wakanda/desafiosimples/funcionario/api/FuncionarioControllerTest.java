@@ -1,5 +1,6 @@
 package com.wakanda.desafiosimples.funcionario.api;
 
+import com.wakanda.desafiosimples.funcionario.application.FuncionarioNaoEncontradoException;
 import com.wakanda.desafiosimples.funcionario.application.FuncionarioService;
 import com.wakanda.desafiosimples.funcionario.domain.Funcionario;
 import org.junit.jupiter.api.Test;
@@ -11,6 +12,10 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 import java.util.List;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -104,5 +109,39 @@ class FuncionarioControllerTest {
                 .andExpect(status().isNoContent());
 
         verify(service).excluir(1L);
+    }
+
+    @Test
+    void deveRetornar404QuandoFuncionarioNaoExiste() throws Exception {
+        when(service.buscarPorId(99L)).thenThrow(new FuncionarioNaoEncontradoException(99L));
+
+        mockMvc.perform(get("/funcionarios/99"))
+                .andExpect(status().isNotFound())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.detail").value("Funcionário não encontrado: 99"));
+    }
+
+    @Test
+    void deveInformarCadaCampoInvalido() throws Exception {
+        mockMvc.perform(post("/funcionarios").contentType(MediaType.APPLICATION_JSON).content(INVALIDO))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.errors.nome").exists())
+                .andExpect(jsonPath("$.errors.salario").exists());
+    }
+
+    @Test
+    void naoDeveVazarDetalhesEmErroInesperado() throws Exception {
+        when(service.listar()).thenThrow(new IllegalStateException("segredo interno"));
+
+        mockMvc.perform(get("/funcionarios"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(content().string(not(containsString("segredo interno"))));
+    }
+
+    @Test
+    void deveManter400ParaJsonMalFormado() throws Exception {
+        mockMvc.perform(post("/funcionarios").contentType(MediaType.APPLICATION_JSON).content("{"))
+                .andExpect(status().isBadRequest());
     }
 }

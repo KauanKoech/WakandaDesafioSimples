@@ -25,7 +25,9 @@ ou acesso simultaneo.
   em `application`. 8 testes em `FuncionarioServiceTest`.
 - [x] **Checkpoint 4 — API HTTP**: `FuncionarioController` e DTOs com Bean Validation em
   `api`. 7 testes em `FuncionarioControllerTest`.
-- [ ] **Checkpoint 5**: tratamento de erros com `ProblemDetail`.
+- [x] **Checkpoint 5 — Erros**: `ApiExceptionHandler` com `ProblemDetail` (400, 404 e 500).
+  4 testes novos em `FuncionarioControllerTest`.
+- [ ] **Checkpoint 6**: contrato OpenAPI.
 
 ## Stack
 
