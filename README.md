@@ -21,7 +21,9 @@ ou acesso simultaneo.
   `FuncionarioMapRepository` em `infra/memory` com `ConcurrentHashMap` e
   `AtomicLong` para geracao de id segura em concorrencia.
   7 testes em `FuncionarioMapRepositoryTest`.
-- [ ] **Checkpoint 3**: casos de uso do CRUD na camada `application`.
+- [x] **Checkpoint 3 — Casos de uso**: `FuncionarioService` e `FuncionarioNaoEncontradoException`
+  em `application`. 8 testes em `FuncionarioServiceTest`.
+- [ ] **Checkpoint 4**: controller REST e DTOs com validacao.
 
 ## Stack
 
