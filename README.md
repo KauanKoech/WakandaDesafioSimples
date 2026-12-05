@@ -23,7 +23,9 @@ ou acesso simultaneo.
   7 testes em `FuncionarioMapRepositoryTest`.
 - [x] **Checkpoint 3 — Casos de uso**: `FuncionarioService` e `FuncionarioNaoEncontradoException`
   em `application`. 8 testes em `FuncionarioServiceTest`.
-- [ ] **Checkpoint 4**: controller REST e DTOs com validacao.
+- [x] **Checkpoint 4 — API HTTP**: `FuncionarioController` e DTOs com Bean Validation em
+  `api`. 7 testes em `FuncionarioControllerTest`.
+- [ ] **Checkpoint 5**: tratamento de erros com `ProblemDetail`.
 
 ## Stack
 
