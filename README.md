@@ -27,7 +27,8 @@ ou acesso simultaneo.
   `api`. 7 testes em `FuncionarioControllerTest`.
 - [x] **Checkpoint 5 — Erros**: `ApiExceptionHandler` com `ProblemDetail` (400, 404 e 500).
   4 testes novos em `FuncionarioControllerTest`.
-- [ ] **Checkpoint 6**: contrato OpenAPI.
+- [x] **Checkpoint 6 — Contrato OpenAPI**: anotacoes no controller e `openapi.yaml`.
+- [x] **Checkpoint 7 — Revisao final**.
 
 ## Stack
 
@@ -58,10 +59,40 @@ No PowerShell:
 ./mvnw.cmd spring-boot:run
 ```
 
-Quando a API estiver implementada, o Springdoc publicara:
+Com a aplicacao rodando:
 
 - OpenAPI: `http://localhost:8080/v3/api-docs`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
+
+O contrato tambem esta salvo em [`openapi.yaml`](openapi.yaml). Ao mudar a API,
+gere-o novamente a partir de `http://localhost:8080/v3/api-docs.yaml`.
+
+## Endpoints
+
+| Verbo | URL | Sucesso | Erros |
+|---|---|---|---|
+| `POST` | `/funcionarios` | 201 | 400 |
+| `GET` | `/funcionarios` | 200 | |
+| `GET` | `/funcionarios/{id}` | 200 | 400, 404 |
+| `PUT` | `/funcionarios/{id}` | 200 | 400, 404 |
+| `DELETE` | `/funcionarios/{id}` | 204 | 400, 404 |
+
+Erros seguem o formato `ProblemDetail`. Erros inesperados retornam 500 sem detalhes internos.
+
+## Premissas
+
+O documento do desafio nao define regras de validacao. Foi assumido que:
+
+- todos os campos sao obrigatorios;
+- o salario deve ser maior que zero;
+- o telefone nao tem formato fixo;
+- a atualizacao substitui todos os dados (`PUT`).
+
+## Limitacoes conhecidas
+
+- Os dados ficam em memoria e se perdem ao encerrar a aplicacao.
+- No contrato, o salario aparece com `minimum: 0`, mas a API rejeita zero.
+- O schema `ProblemDetail` do contrato nao detalha o campo `errors`.
 
 ## Verificar
 
@@ -69,9 +100,9 @@ Quando a API estiver implementada, o Springdoc publicara:
 ./mvnw.cmd verify
 ```
 
-## Arquitetura planejada
+## Arquitetura
 
-O codigo sera organizado pela capacidade de funcionario. O dominio nao dependera de
+O codigo e organizado pela capacidade de funcionario. O dominio nao depende de
 Spring, HTTP ou persistencia. A interface de repositorio existente separa as operacoes
 de armazenamento dos detalhes do `Map`.
 
@@ -87,15 +118,5 @@ com.wakanda.desafiosimples/
 
 O repositorio atual usa `ConcurrentHashMap` e `AtomicLong`, mas concorrencia nao e
 requisito do estudo. Nao serao exigidos mecanismos ou testes adicionais para isso.
-
-## Etapas de estudo
-
-1. Modelar o dominio `Funcionario` e suas invariantes.
-2. Definir o repositorio e implementar a persistencia baseada em `Map`.
-3. Implementar os casos de uso do CRUD.
-4. Expor a API HTTP com DTOs e validacao.
-5. Padronizar erros com `ProblemDetail`.
-6. Publicar e verificar o contrato OpenAPI.
-7. Revisar testes, arquitetura e qualidade.
 
 As decisoes estruturais ficam em [`docs/decisions`](docs/decisions/).
